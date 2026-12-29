@@ -13,6 +13,8 @@ This skill governs the process of reviewing code written by others and submittin
 - **Goal:** Improve code quality and ensure system stability. Code review is not about proving superiority.
 - **Tone:** Be constructive, objective, and polite. Critique the code, not the author.
 - **Clarity:** Be explicit about what is a requirement vs. a suggestion.
+- **User-Impact Blocker Bar:** Block only on issues an ordinary user or operator will plausibly hit and be hurt by (broken features, lost work, leaked secrets, regressions, unapproved cost). Contrived edge-case races and personal style preferences are non-blocking.
+- **Prove It Live:** Unit mocks verify contracts, not end-to-end reality. For bug fixes and user-facing changes, require proof on the real execution surface (real CLI/API/UI run) rather than mocks alone.
 
 ## What to Review (Priority Order)
 

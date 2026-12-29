@@ -22,6 +22,9 @@ Before writing code, verify:
 - **DRY (Don't Repeat Yourself):** Abstract duplicated logic into reusable components or functions.
 - **KISS (Keep It Simple, Stupid):** Avoid clever, overly complex solutions when a simple, readable approach suffices.
 - **YAGNI (You Aren't Gonna Need It):** Do not implement features or generalizations before they are explicitly needed.
+- **Footprint Ladder (Smallest Layer First):** Solve problems at the lowest-footprint layer that works: extend existing code → add a focused script/skill → add a plugin/adapter → introduce a new core abstraction only when broadly needed and unreachable otherwise.
+- **Verify Intent Before Calling It a Bug:** Before changing surprising or missing behavior, inspect history (`git log -p -S "<symbol>"`) to confirm whether an omission or isolation boundary is intentional by design.
+- **No Defensive Clutter:** Avoid speculative `try/except: pass` blocks around code that cannot fail, unused feature flags, and comments that narrate *what* the code does—keep comments strictly for *why*.
 
 ## SOLID Principles
 
