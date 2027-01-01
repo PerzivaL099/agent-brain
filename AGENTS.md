@@ -16,7 +16,7 @@ If preconditions are not met, **do not proceed** — surface the gap and resolve
 
 ---
 
-## Canonical Skill Directory (`00`–`16`)
+## Canonical Skill Directory (`00`–`17`)
 
 | # | Skill Directory | Skill Name | Phase |
 |---|---|---|---|
@@ -37,6 +37,7 @@ If preconditions are not met, **do not proceed** — surface the gap and resolve
 | **14** | `14-cicd-pipelines` | `cicd-pipelines` | Ship & Sustain |
 | **15** | `15-deployment` | `deployment` | Ship & Sustain |
 | **16** | `16-documentation` | `documentation` | Ship & Sustain |
+| **17** | `17-security` | `security` | Cross-cutting (`L0`–`L3`) |
 
 ---
 
@@ -48,8 +49,8 @@ If preconditions are not met, **do not proceed** — surface the gap and resolve
 
 ```
 Step 0 → Skill 00: agent-setup (00-agent-setup)
-         ├─ Scaffold knowledge/ folder (README.md, policies/, skills/ 00–16, checklists/)
-         ├─ Create/populate project root GEMINI.md with stack & hard guardrails
+         ├─ Scaffold knowledge/ folder (README.md, policies/, skills/ 00–17, checklists/)
+         ├─ Create/populate project root GEMINI.md with stack, SECURITY_TIER/SECURITY_FLAGS & hard guardrails
          ├─ Configure .githooks/ (pre-commit, commit-msg) and git core.hooksPath
          ├─ Create .github/ Issue/PR templates and pr-policy.yml
          └─ Produce: self-enforcing repo with AI SDLC knowledge base ready
@@ -251,6 +252,37 @@ Step 3 → Post-Mortem (P1/P2 incidents)
          ├─ Use: checklists/post-mortem-template.md (within 48–72 hours)
          ├─ Follow blameless culture; track follow-up items via Skill 05 (05-ticket-management)
          └─ Update runbooks via Skill 16 (16-documentation)
+```
+
+---
+
+## Scenario: Security Incident
+
+**Trigger**: Leaked secret/API key, unauthorized access, suspicious traffic spike, compromised dependency, or suspected data exposure.
+
+**Mandatory sequence**:
+
+```
+Step 1 → Skill 17: security (templates/security-incident-runbook.md)
+         ├─ Revoke & rotate compromised credentials FIRST (before pushing code fixes)
+         ├─ Contain blast radius without deleting forensic logs
+         └─ Assess whether user/client data was accessed or exfiltrated
+Step 2 → Recover & Verify (update secret managers, redeploy, confirm old keys return 401/403)
+Step 3 → Open type: security GitHub Issue + complete checklists/post-mortem-template.md (Security section) within 48–72 hours
+```
+
+---
+
+## Scenario: CVE / Security Advisory
+
+**Trigger**: Vulnerability alert from Dependabot, `npm audit`, CodeQL, or vendor advisory.
+
+**Mandatory sequence**:
+
+```
+Step 1 → Skill 17: security (§4 CVE Patching SLAs: Critical 72h / High 7d / Medium 30d / Low next window)
+Step 2 → Skill 05: ticket-management (create type: security Issue #<N>)
+Step 3 → Skill 13: git-workflow (fix/<N>-cve-<pkg> branch) → minimal patch or documented suppression → green CI → PR
 ```
 
 ---

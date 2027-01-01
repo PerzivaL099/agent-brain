@@ -63,16 +63,15 @@ Date:          [YYYY-MM-DD]
 - [ ] **No memory leaks** — Event listeners removed, connections closed, timers cleared where needed
 - [ ] **Inputs are validated** — All external inputs (API parameters, form data, file uploads, env vars) are validated at entry points
 
-### 1.4 Security
+### 1.4 Security (`17-security`)
 
 - [ ] **No sensitive data exposed**:
   - No credentials, API keys, tokens, passwords, or PII in code
   - No sensitive data in log statements
   - No sensitive data in error messages returned to clients
-- [ ] **No SQL injection vectors** — All database queries use parameterized statements or an ORM (no string interpolation into queries)
-- [ ] **No XSS vectors** — User-supplied data is never rendered as raw HTML without sanitization
-- [ ] **Authorization checks in place** — Every endpoint that handles user data verifies the user has permission to access it
-- [ ] **Dependencies not introducing vulnerabilities** — Run `npm audit`, `safety check`, `bundle audit`, or equivalent
+- [ ] **Flag checklists pass** — Verified matching sections in `knowledge/skills/17-security/references/flag-checklists.md` for this repo's declared `SECURITY_FLAGS` in `GEMINI.md`
+- [ ] **Authorization checks in place** — Every endpoint that handles user data verifies permissions server-side (and `L2+` includes negative/IDOR tests)
+- [ ] **Dependencies & secret scan clean** — Gitleaks + `npm audit --audit-level=high` (or equivalent) passing; any suppression has a justification comment and linked Issue
 
 ---
 

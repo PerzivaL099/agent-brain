@@ -19,11 +19,12 @@ Use this checklist when conducting a code review to ensure comprehensive coverag
 - [ ] Functions and classes have single responsibilities.
 - [ ] Separation of concerns is maintained (e.g., DB logic not in UI layer).
 
-## Security
+## Security (`17-security`)
 - [ ] Input validation is present for all external data.
-- [ ] No hardcoded secrets, API keys, or passwords.
-- [ ] Authentication and authorization checks are correctly applied.
-- [ ] Safe from common vulnerabilities (XSS, SQLi, CSRF).
+- [ ] No hardcoded secrets, API keys, or passwords (Gitleaks + pretool hook clean).
+- [ ] Authentication and authorization checks are applied server-side.
+- [ ] Matching flag checklists from `knowledge/skills/17-security/references/flag-checklists.md` pass for this repo's declared `SECURITY_FLAGS` in `GEMINI.md`.
+- [ ] Any CVE suppression includes an inline justification comment and linked GitHub Issue.
 
 ## Performance
 - [ ] Database queries are optimized (no N+1 problems, proper indexing).

@@ -5,6 +5,27 @@
 
 ---
 
+## [1.3.0] - 2027-01-01
+
+### Added
+- **Adaptive Cybersecurity Skill (`skills/17-security/`)** using `L0`–`L3` project risk tiers and modular flags (`HAS_AUTH`, `HAS_DB`, `HAS_EMAIL`, `HAS_REDIRECTS`, `HAS_BACKUPS`, `HAS_PAYMENTS`, `HAS_LLM`, `HAS_UPLOADS`):
+  - `SKILL.md` — tier matrix, CVE patching SLAs (Critical 72h / High 7d / Medium 30d / Low next window), activation sequences.
+  - `templates/threat-model-lite.md` — 1-page STRIDE-lite template (required for `L2+`).
+  - `templates/security-md-template.md` — repo `SECURITY.md` / `docs/security.md` template.
+  - `templates/security-incident-runbook.md` — First-30-Minutes containment & credential-rotation playbook.
+  - `references/flag-checklists.md` — concrete enforceable checklists per flag (including `HAS_LLM` prompt-injection guardrails and `HAS_UPLOADS`).
+- **Pretool Guard Test Suite (`scripts/test-pretool-guard.ps1`)**: 19 PowerShell 5.1 assertions using dynamically constructed synthetic tokens (19/19 passing).
+- **CI Security Templates (`skills/14-cicd-pipelines/templates/`)**: `github-actions-codeql.yml` (required `L2+`) and `dependabot.yml` (`L1+`).
+
+### Changed
+- **`scripts/sdlc-pretool-guard.ps1`** (now tracked in upstream repo and synced to plugin): fixed overly broad `guard.*\.ps1$` exemption bug (narrowed strictly to the guard script path), added AWS/Google/OpenAI/Anthropic/Stripe/Slack/GitHub fine-grained PAT/DB URI/JWT regexes, blocked literal secrets in shell commands, and added `force_ask` warnings for remote script piping, reading `.env` / dumping env vars, `git add -f` on secret files, and `chmod 777` / `icacls Everyone:F`.
+- **`skills/14-cicd-pipelines/templates/github-actions-ci.yml`**: added `permissions: contents: read`, `concurrency`, Gitleaks secret scanning, and `npm audit --audit-level=high`.
+- **`skills/00-agent-setup/scripts/bootstrap-project.ps1`**: added optional `gitleaks protect --staged` step in `.githooks/pre-commit` (warns without blocking if `gitleaks` is not installed).
+- **`skills/00-agent-setup/templates/project-gemini-template.md`**: added `## 2.1 Security Profile` (`SECURITY_TIER: L1`, `SECURITY_FLAGS`, `COMPLIANCE`) and updated skill count to 18 (`00`–`17`).
+- **`AGENTS.md`, `rules/AGENTS.md`, `checklists/` (`new-project-kickoff.md`, `pre-merge-checklist.md`, `pre-deployment-checklist.md`, `post-mortem-template.md`), `skills/08-code-review/` (`review-checklist.md`, `adversarial-code-reviewer.md`)**: wired `17-security` into the canonical catalog, activation sequences (Security Incident + CVE Advisory), and review/deploy gates.
+
+---
+
 ## [1.2.0] - 2026-12-31
 
 ### Added
