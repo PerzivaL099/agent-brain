@@ -6,7 +6,7 @@
 
 ## 1. AI SDLC & Knowledge Base
 
-- Follow the mandatory SDLC workflow and 17 skills documented in [`knowledge/README.md`](./knowledge/README.md).
+- Follow the mandatory SDLC workflow and 18 skills (`00`–`17`) documented in [`knowledge/README.md`](./knowledge/README.md).
 - Full SDLC policies and checklists are stored locally in [`knowledge/policies/`](./knowledge/policies/) and [`knowledge/checklists/`](./knowledge/checklists/).
 - Every change follows: **GitHub Issue → Implementation Plan (`06-implementation-planning`) → Feature Branch (`<type>/<issue>-<slug>`) → Code (`07-code-implementation`) + Tests (`09`–`12`) → PR (`13-git-workflow`, `08-code-review`)**.
 
@@ -16,6 +16,18 @@
 
 - **Stack:** [STACK_SUMMARY]
 - **Canonical Docs:** Link your PRD, architecture diagrams, and ADRs (`docs/adr/`) here.
+
+## 2.1 Security Profile (`17-security`)
+
+```text
+SECURITY_TIER: L1
+SECURITY_FLAGS: []
+COMPLIANCE: none
+```
+
+- Default tier is `L1` (upgrade to `L2` when auth, DB rows, or client data exist; `L3` for payments/regulated).
+- Active flags (`HAS_AUTH`, `HAS_DB`, `HAS_EMAIL`, `HAS_REDIRECTS`, `HAS_BACKUPS`, `HAS_PAYMENTS`, `HAS_LLM`, `HAS_UPLOADS`) activate the matching checklist in `knowledge/skills/17-security/references/flag-checklists.md`.
+- `L2+` requires `docs/security/threat-model-lite.md` and `docs/security/incident-runbook.md` before launch.
 
 ---
 

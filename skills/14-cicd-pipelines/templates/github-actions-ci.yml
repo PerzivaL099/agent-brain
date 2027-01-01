@@ -6,7 +6,34 @@ on:
   pull_request:
     branches: [ "main" ]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
+  security:
+    name: Security (Secrets & SCA)
+    runs-on: ubuntu-latest
+    steps:
+      # L2+ projects: pin actions to full commit SHAs (Dependabot keeps them current).
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Secret scan (Gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - name: Dependency audit (high+)
+        run: npm audit --audit-level=high
+
   lint-and-format:
     name: Lint & Format
     runs-on: ubuntu-latest
@@ -30,8 +57,8 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node-version: [18, 20]
-    
+        node-version: [20, 22]
+
     steps:
       - uses: actions/checkout@v4
       - name: Setup Node.js ${{ matrix.node-version }}
@@ -39,18 +66,14 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
           cache: 'npm'
-      
       - name: Install dependencies
         run: npm ci
-        
       - name: Run unit tests
         run: npm run test:coverage
-        
       - name: Upload coverage
         uses: actions/upload-artifact@v4
         with:
           name: coverage-report-${{ matrix.node-version }}
           path: coverage/
-          
       - name: Build project
         run: npm run build

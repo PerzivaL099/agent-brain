@@ -7,7 +7,7 @@
 
 ## What Is This?
 
-The **Agent SDLC Brain** is a structured collection of **17 SDLC skills** (`00-agent-setup` through `16-documentation`), templates, checklists, and references that encode the full **Software Development Lifecycle (SDLC)** into the agent's operating context.
+The **Agent SDLC Brain** is a structured collection of **18 SDLC skills** (`00-agent-setup` through `17-security`), templates, checklists, and references that encode the full **Software Development Lifecycle (SDLC)** into the agent's operating context.
 
 When installed as the global Antigravity plugin (`~/.gemini/config/plugins/agent-sdlc-brain/`), these policies, skills, and deterministic lifecycle hooks activate automatically across every workspace. Running **Skill `00-agent-setup`** on any new or existing project scaffolds a self-contained `knowledge/` folder (policies, skills, checklists, and developer guide), root `GEMINI.md`, `.githooks/`, and `.github/` templates directly into that repository.
 
@@ -19,7 +19,7 @@ When installed as the global Antigravity plugin (`~/.gemini/config/plugins/agent
 agent_brain/
 ├── README.md                          ← You are here
 ├── GEMINI.md                          ← Master always-on rules (identity, quality bar, principles)
-├── AGENTS.md                          ← Decision-making rules (reconciled to skills 00–16)
+├── AGENTS.md                          ← Decision-making rules (reconciled to skills 00–17)
 ├── checklists/
 │   ├── new-project-kickoff.md         ← Master checklist for starting any new project
 │   ├── feature-lifecycle.md           ← End-to-end checklist: idea → production

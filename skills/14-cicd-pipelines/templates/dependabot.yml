@@ -1,0 +1,20 @@
+# Dependabot configuration — Recommended for L1+ projects (copy to .github/dependabot.yml).
+version: 2
+updates:
+  - package-ecosystem: "npm" # Switch/add: pip, gomod, docker, etc.
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10
+    labels:
+      - "type: chore"
+      - "type: security"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    labels:
+      - "type: chore"
+      - "ci"

@@ -61,6 +61,7 @@ GitHub Issues:        [Links to all Issues resolved in this deployment]
 - [ ] **Security testing complete** (if this deployment includes security-sensitive changes):
   - [ ] Penetration test or security review conducted
   - [ ] Dependency vulnerability scan passed: `[audit tool] — 0 critical/high vulnerabilities`
+  - [ ] **`L2+` (`17-security`)**: Threat Model Lite current, encrypted backups verified, restore dry-run tested at least once, MFA enabled on all provider accounts
 - [ ] **Coverage threshold met** — Code coverage did not regress below the project threshold
 
 ---

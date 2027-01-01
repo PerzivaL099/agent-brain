@@ -224,16 +224,14 @@ Copy this checklist into the project's GitHub repository as `docs/project-kickof
 - [ ] **Document data retention and deletion policies** — Especially for user data (GDPR/CCPA considerations)
 - [ ] **Store ER diagram and schema docs** in `docs/database/`
 
-### 3.6 Security Review
+### 3.6 Security Review (`17-security`)
 
-- [ ] **Perform a threat model** — What are the attack surfaces? What data is sensitive?
-- [ ] **Define authentication strategy** — How will users authenticate?
-- [ ] **Define authorization strategy** — How will permissions be enforced?
-- [ ] **Identify secrets management approach** — How will API keys, credentials be stored and rotated?
-- [ ] **Plan for input validation** — Where and how will all inputs be validated?
-- [ ] **Plan for output encoding** — How will the app prevent XSS/injection?
-- [ ] **Review compliance requirements** — GDPR, HIPAA, SOC2, PCI-DSS, etc.
-- [ ] **Document security decisions** in an ADR or dedicated `docs/security.md`
+- [ ] **Declare `SECURITY_TIER` (`L0`–`L3`), `SECURITY_FLAGS`, and `COMPLIANCE`** in root `GEMINI.md` (default `L1`; upgrade to `L2` if auth/DB/client data exist)
+- [ ] **Create `docs/security.md` / `SECURITY.md`** from `skills/17-security/templates/security-md-template.md`
+- [ ] **`L2+` only — Complete Threat Model Lite** from `skills/17-security/templates/threat-model-lite.md` (assets, trust boundaries, top 5 threats, enforcement layer)
+- [ ] **`L2+` only — Copy Incident Runbook** from `skills/17-security/templates/security-incident-runbook.md` into `docs/security/incident-runbook.md`
+- [ ] **Verify secrets management** — API keys/DB credentials in host/CI secret managers only; `.env` gitignored; `.env.example` uses placeholders
+- [ ] **Enable MFA (2FA)** on all provider accounts (GitHub, hosting, DB, CMS, email, DNS)
 
 ---
 

@@ -73,6 +73,13 @@ Example:
 
 **[Describe the technical failure — what component, system, or process broke?]**
 
+### 3.1b Security Incident Details *(Complete for security incidents only — see `17-security`)*
+
+- **Credentials rotated / revoked?** `[Yes / N/A — list keys and rotation timestamps]`
+- **User / client data exposed or exfiltrated?** `[Yes / No / Unknown — scope & record count]`
+- **Notification required (clients, regulators, providers)?** `[Yes / No — deadline]`
+- **Forensic logs preserved before cleanup?** `[Yes / No]`
+
 ### 3.2 Why Did It Fail? (5 Whys Analysis)
 
 | # | Why? | Answer |

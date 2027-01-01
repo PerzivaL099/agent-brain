@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [Parameter(Mandatory = $true)]
     [string]$ProjectPath,
@@ -177,6 +177,16 @@ if [ -n "$staged_env" ]; then
   echo "SECURITY BLOCK: Refusing to commit environment secret file(s):"
   echo "$staged_env"
   exit 1
+fi
+
+# Optional secret scan on staged diff (warn-only if gitleaks is not installed)
+if command -v gitleaks >/dev/null 2>&1; then
+  if ! gitleaks protect --staged --no-banner; then
+    echo "SECURITY BLOCK: gitleaks detected a potential secret in staged changes."
+    exit 1
+  fi
+else
+  echo "SECURITY WARN: gitleaks not installed; skipping staged secret scan (CI still enforces it)."
 fi
 
 exit 0
