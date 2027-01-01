@@ -310,6 +310,19 @@ Copy this checklist into the project's GitHub repository as `docs/project-kickof
 - [ ] **Create `CHANGELOG.md`** — Initialize with `## [Unreleased]` section (follow Keep a Changelog format)
 - [ ] **Create `LICENSE`** — Add appropriate license file
 
+### 4.7 AI SDLC Knowledge Base & Enforcement (`00-agent-setup`)
+
+- [ ] **Run Skill `00-agent-setup` (`agent-setup`)** to bootstrap the repository:
+  - [ ] `knowledge/README.md` customized with the project's stack, modules/routes, and ADR index
+  - [ ] `knowledge/policies/` populated with `GEMINI.md` and `AGENTS.md`
+  - [ ] `knowledge/skills/` populated with all 17 SDLC skills (`00-agent-setup` … `16-documentation`)
+  - [ ] `knowledge/checklists/` populated with all 5 SDLC checklists
+- [ ] **Populate root `GEMINI.md`** with project-specific architecture, ADRs, and hard operational guardrails
+- [ ] **Verify enforcement layers**:
+  - [ ] `.githooks/` (`pre-commit`, `commit-msg`) active via `git config core.hooksPath .githooks`
+  - [ ] `.github/` Issue/PR templates and `pr-policy.yml` committed
+  - [ ] Optional `.agents/hooks.json` added for project-specific `PreToolUse` guardrails
+
 ---
 
 ## Section 5: Implementation Foundation
