@@ -47,3 +47,9 @@ Prefix your comments to clarify intent and severity:
 - **Request Changes:** Use this when there are blocking issues that MUST be addressed before merge.
 - **Approve:** Use this when the PR is ready to merge (even if there are outstanding non-blocking "Nits" or "Suggestions").
 - **Comment:** Use this for asking questions or leaving feedback without explicitly approving or blocking.
+
+## Independent Adversarial Subagent (`v1.2.0`)
+
+Before opening or merging a major PR, delegate an independent, read-only diff audit using [`subagents/adversarial-code-reviewer.md`](./subagents/adversarial-code-reviewer.md) (register via `define_subagent` / `invoke_subagent`).
+- Prefer a different model family than the author when available (e.g., Claude↔Gemini via IDE, `/model`, BYOK, or Vertex AI).
+- In `agy` CLI sessions without Claude in `invoke_subagent`, fall back to a fresh **`Gemini Carbon (High)`** subagent context so the reviewer does not inherit the author's confirmation bias.

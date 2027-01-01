@@ -42,3 +42,9 @@ When asked to create a strategy, formulate a document that defines:
 3. The specific tools chosen.
 4. The environments required.
 5. How tests fit into the CI/CD pipeline.
+
+## Context-Isolating Test Triager Subagent (`v1.2.0`)
+
+To keep the main engineering agent's context clean during debugging and CI verification, delegate noisy test runs to the read-only [`subagents/test-triager.md`](./subagents/test-triager.md) template (register via `define_subagent` / `invoke_subagent` with **`Gemini Helium (Medium)`**).
+- Clusters duplicate failures into single root causes and caps output under 40 lines.
+- If the same bug fails across **>2 fix loops**, run `/fork` and escalate to **`Gemini Carbon (High)`** (or `Claude Opus 5.5` max when enabled).
